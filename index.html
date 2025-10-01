@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>みんなの予定合わせアプリ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>みんなの予定合わせ</h1>
+
+    <!-- 入力フォーム -->
+    <form id="entry-form">
+      <div class="row">
+        <label>
+          名前
+          <input id="name-input" type="text" placeholder="名前（例: Taro）" required />
+        </label>
+        <label>
+          日付
+          <input id="date-input" type="date" required />
+        </label>
+        <label>
+          時間
+          <input id="time-input" type="time" />
+        </label>
+        <label>
+          状態
+          <select id="status-input">
+            <option value="○">○（参加）</option>
+            <option value="△">△（未定）</option>
+            <option value="×">×（不可）</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row buttons">
+        <button type="submit" id="add-btn">追加</button>
+        <button type="button" id="update-btn" style="display:none">更新</button>
+        <button type="button" id="clear-form-btn">クリア</button>
+      </div>
+    </form>
+
+    <!-- フィルタ -->
+    <div class="controls">
+      <label>
+        表示日を選択：
+        <input id="filter-date" type="date" />
+      </label>
+      <button id="clear-filter">フィルタ解除</button>
+      <button id="export-csv">CSV出力</button>
+    </div>
+
+    <!-- 統計 -->
+    <p id="summary">0 件</p>
+
+    <!-- リスト表示 -->
+    <div class="table-wrap">
+      <table id="entry-table">
+        <thead>
+          <tr>
+            <th>名前</th>
+            <th>日付</th>
+            <th>時間</th>
+            <th>状態</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="entry-tbody"></tbody>
+      </table>
+    </div>
+
+    <p class="note">※ 状態ごとの色分け：<span class="dot available">○</span>○ <span class="dot maybe">△</span>△ <span class="dot no">×</span>×</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
